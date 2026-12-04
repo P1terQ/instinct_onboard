@@ -6,6 +6,12 @@ GitHub 仓库：[P1terQ/instinct_onboard](https://github.com/P1terQ/instinct_onb
 
 本目录来自官方提交 `083c0e9`，仅保留官方部署代码和文档。没有加入本地后期的 sim2real 实验代码、日志或导出模型。部署使用的 ONNX 文件需要根据官方训练仓库和本 README 的目录说明单独准备。
 
+对应的自训练 G1 depth parkour checkpoint 位于 `InstinctMJ` 仓库的
+`checkpoints/g1_parkour_no_shoe_edge_curriculum_model_52000.pt`。本仓库不直接读取
+`.pt`，需要先用匹配的 `InstinctMJ` 任务导出 `actor.onnx`、`0-depth_encoder.onnx`
+和 `policy_normalizer.npz`。来源和 SHA-256 记录见
+[`docs/pretrained_checkpoint.md`](docs/pretrained_checkpoint.md)。
+
 本文档是 Unitree G1 29DoF 实机部署清单。入口 `scripts/g1_parkour.py` 包含 cold start、stand agent、parkour agent、RealSense 深度相机和手柄速度命令。
 
 ## 1. 适用环境
