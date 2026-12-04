@@ -78,3 +78,9 @@ This is the onboard code for Project Instinct. Dsgiend for supporting the infere
 - In `instinct_onboard/agents/`, you can find the agents that are used to run the network (as well as collect the observations).
 
 - Do NOT scale the action of the network output. The action scaling happens in the ros node side.
+
+## 中文快速入口
+
+本仓库用于 G1 depth parkour 实机部署，包含 ROS2、RealSense、Unitree 和 ONNX 推理接口。中文详细说明见 [README_zh.md](README_zh.md)。
+
+本仓库不直接读取 `.pt`。请先在 `InstinctMJ` 中导出 `actor.onnx`、`0-depth_encoder.onnx` 和 `policy_normalizer.npz`，再按中文说明配置模型目录和 dry-run。
